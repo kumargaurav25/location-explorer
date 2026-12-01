@@ -1,0 +1,103 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    color: #243447;
+    text-align: center;
+}
+
+header {
+    background: #16324f;
+    color: white;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header h2 {
+    font-size: 18px;
+    font-weight: normal;
+}
+
+main {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 15px;
+}
+
+#map {
+    width: 100%;
+    height: auto;
+    background: #e5f1fa;
+    border-radius: 12px;
+    cursor: crosshair;
+}
+
+.state {
+    fill: #e4e8d8;
+    stroke: #839482;
+    stroke-width: 1;
+}
+
+.state:hover {
+    fill: #c8d8b6;
+}
+
+#coordinates {
+    font-weight: bold;
+}
+
+
+.game-stats {
+    display: flex;
+    justify-content: space-between;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+button {
+    background: #16324f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-size: 17px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:hover {
+    background: #254e70;
+}
+
+button[hidden] {
+    display: none;
+}
+
+#coordinates {
+    min-height: 24px;
+}
+
+#question {
+    font-size: 28px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    #question {
+        font-size: 22px;
+    }
+
+    .game-stats {
+        font-size: 14px;
+        padding: 12px;
+    }
+}

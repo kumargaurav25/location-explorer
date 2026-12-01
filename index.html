@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find the City - USA Edition</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Location Explorer</h1>
+        <h2>Find the City - USA Edition</h2>
+    </header>
+
+    <main>
+
+        <div class="game-stats">
+            <span id="progress">Question 1 of 10</span>
+            <span id="score">Score: 0</span>
+        </div>
+
+        <h2 id="question">Loading game...</h2>
+
+        <p id="instructions">
+            Click on the map to locate the city.
+        </p>
+
+        <svg id="map" viewBox="0 0 960 600"></svg>
+
+        <p id="coordinates"></p>
+
+        <button id="next-button" hidden>
+            Next City
+        </button>
+
+        <button id="restart-button" hidden>
+            Play Again
+        </button>
+
+    </main>
+
+    <script src="game.js"></script>
+
+</body>
+</html>
