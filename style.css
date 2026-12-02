@@ -1,4 +1,8 @@
 
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -10,29 +14,55 @@ body {
 header {
     background: #16324f;
     color: white;
-    padding: 20px;
+    padding: 10px;
 }
 
 header h1 {
     margin: 0;
+    font-size: 24px;
 }
 
 header h2 {
-    font-size: 18px;
+    margin: 5px 0 0;
+    font-size: 14px;
     font-weight: normal;
 }
 
 main {
     max-width: 1000px;
-    margin: 20px auto;
-    padding: 15px;
+    margin: 10px auto;
+    padding: 0 15px;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: space-between;
+    background: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#question {
+    font-size: 26px;
+    margin: 12px 0 6px;
+}
+
+#instructions {
+    margin: 6px 0 10px;
+    font-size: 14px;
+    color: #526579;
 }
 
 #map {
+    display: block;
     width: 100%;
     height: auto;
+    max-height: 58vh;
+    margin: auto;
     background: #e5f1fa;
-    border-radius: 12px;
+    border-radius: 10px;
     cursor: crosshair;
 }
 
@@ -42,22 +72,17 @@ main {
     stroke-width: 1;
 }
 
-.state:hover {
-    fill: #c8d8b6;
+@media (hover: hover) {
+    .state:hover {
+        fill: #c8d8b6;
+    }
 }
 
 #coordinates {
     font-weight: bold;
-}
-
-
-.game-stats {
-    display: flex;
-    justify-content: space-between;
-    background: white;
-    padding: 15px 20px;
-    border-radius: 8px;
-    font-weight: bold;
+    font-size: 16px;
+    min-height: 20px;
+    margin: 10px 0;
 }
 
 button {
@@ -66,9 +91,10 @@ button {
     border: none;
     border-radius: 8px;
     padding: 12px 28px;
-    font-size: 17px;
+    font-size: 16px;
     cursor: pointer;
-    margin: 10px;
+    margin: 5px;
+    min-height: 44px;
 }
 
 button:hover {
@@ -79,25 +105,37 @@ button[hidden] {
     display: none;
 }
 
-#coordinates {
-    min-height: 24px;
-}
-
-#question {
-    font-size: 28px;
-}
-
 @media (max-width: 600px) {
+
     header h1 {
-        font-size: 24px;
+        font-size: 20px;
+    }
+
+    header h2 {
+        font-size: 12px;
+    }
+
+    main {
+        padding: 0 8px;
     }
 
     #question {
         font-size: 22px;
     }
 
+    #map {
+        max-height: none;
+    }
+
     .game-stats {
+        font-size: 13px;
+    }
+
+    #coordinates {
         font-size: 14px;
-        padding: 12px;
+    }
+
+    button {
+        width: 90%;
     }
 }
