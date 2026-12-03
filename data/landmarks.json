@@ -1,0 +1,122 @@
+[
+    {
+        "name": "Statue of Liberty",
+        "state": "NY",
+        "latitude": 40.6892,
+        "longitude": -74.0445
+    },
+    {
+        "name": "Golden Gate Bridge",
+        "state": "CA",
+        "latitude": 37.8199,
+        "longitude": -122.4783
+    },
+    {
+        "name": "Grand Canyon (South Rim)",
+        "state": "AZ",
+        "latitude": 36.057,
+        "longitude": -112.1431
+    },
+    {
+        "name": "Mount Rushmore",
+        "state": "SD",
+        "latitude": 43.8791,
+        "longitude": -103.4591
+    },
+    {
+        "name": "Old Faithful Geyser",
+        "state": "WY",
+        "latitude": 44.4605,
+        "longitude": -110.8281
+    },
+    {
+        "name": "Hoover Dam",
+        "state": "NV/AZ",
+        "latitude": 36.0156,
+        "longitude": -114.7378
+    },
+    {
+        "name": "Gateway Arch",
+        "state": "MO",
+        "latitude": 38.6247,
+        "longitude": -90.1848
+    },
+    {
+        "name": "Space Needle",
+        "state": "WA",
+        "latitude": 47.6205,
+        "longitude": -122.3493
+    },
+    {
+        "name": "Niagara Falls (American Falls)",
+        "state": "NY",
+        "latitude": 43.0855,
+        "longitude": -79.0697
+    },
+    {
+        "name": "White House",
+        "state": "DC",
+        "latitude": 38.8977,
+        "longitude": -77.0365
+    },
+    {
+        "name": "Lincoln Memorial",
+        "state": "DC",
+        "latitude": 38.8893,
+        "longitude": -77.0502
+    },
+    {
+        "name": "Disney World (Magic Kingdom)",
+        "state": "FL",
+        "latitude": 28.4177,
+        "longitude": -81.5812
+    },
+    {
+        "name": "Hollywood Sign",
+        "state": "CA",
+        "latitude": 34.1341,
+        "longitude": -118.3215
+    },
+    {
+        "name": "Alcatraz Island",
+        "state": "CA",
+        "latitude": 37.8267,
+        "longitude": -122.423
+    },
+    {
+        "name": "Kennedy Space Center",
+        "state": "FL",
+        "latitude": 28.5729,
+        "longitude": -80.649
+    },
+    {
+        "name": "Yosemite Valley",
+        "state": "CA",
+        "latitude": 37.7459,
+        "longitude": -119.5936
+    },
+    {
+        "name": "The Alamo",
+        "state": "TX",
+        "latitude": 29.426,
+        "longitude": -98.4861
+    },
+    {
+        "name": "Liberty Bell",
+        "state": "PA",
+        "latitude": 39.9496,
+        "longitude": -75.1503
+    },
+    {
+        "name": "Empire State Building",
+        "state": "NY",
+        "latitude": 40.7484,
+        "longitude": -73.9857
+    },
+    {
+        "name": "Las Vegas Strip",
+        "state": "NV",
+        "latitude": 36.1147,
+        "longitude": -115.1728
+    }
+]

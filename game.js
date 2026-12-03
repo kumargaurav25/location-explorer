@@ -12,6 +12,7 @@ const TOTAL_QUESTIONS = 10;
 // Game state
 let allCities = [];
 let allStates = [];
+let allLandmarks = [];
 let questions = [];
 let currentQuestion = 0;
 let totalScore = 0;
@@ -61,32 +62,40 @@ function calculateScore(distance) {
 
 
 // Start a new game
+
 function startGame() {
 
-    // Select 5 random states
+    // Select 3 random states
     const stateQuestions = d3.shuffle([...allStates])
-        .slice(0, 5)
+        .slice(0, 3)
         .map(state => ({
             type: "state",
             name: state.properties.name,
             id: state.id
         }));
 
-    // Select 5 cities from the original 30
+    // Select 4 familiar cities
     const cityQuestions = d3.shuffle(allCities.slice(0, 30))
-        .slice(0, 5)
+        .slice(0, 4)
         .map(city => ({
             ...city,
             type: "city"
         }));
 
-    // Alternate between states and cities
-    questions = [];
+    // Select 3 random landmarks
+    const landmarkQuestions = d3.shuffle([...allLandmarks])
+        .slice(0, 3)
+        .map(landmark => ({
+            ...landmark,
+            type: "landmark"
+        }));
 
-    for (let i = 0; i < 5; i++) {
-        questions.push(stateQuestions[i]);
-        questions.push(cityQuestions[i]);
-    }
+    // Combine and shuffle all 10 questions
+    questions = d3.shuffle([
+        ...stateQuestions,
+        ...cityQuestions,
+        ...landmarkQuestions
+    ]);
 
     currentQuestion = 0;
     totalScore = 0;
@@ -127,10 +136,23 @@ function showQuestion() {
     scoreElement.textContent =
         `Score: ${totalScore}`;
 
+    
+if (question.type === "state") {
+
     instructions.textContent =
-        question.type === "state"
-            ? "Find the State — click inside the correct state."
-            : "Find the City — click on the city's location.";
+        "Find the State — click inside the correct state.";
+
+} else if (question.type === "landmark") {
+
+    instructions.textContent =
+        "Find the Landmark — click on its location.";
+
+} else {
+
+    instructions.textContent =
+        "Find the City — click on the city's location.";
+}
+
 
     resultElement.textContent = "";
 
@@ -356,12 +378,15 @@ function finishGame() {
 // Load map and city data
 async function loadGame() {
 
-    const [us, cities] = await Promise.all([
+    
+    const [us, cities, landmarks] = await Promise.all([
         d3.json("data/us-states.json"),
-        d3.json("data/cities.json")
+        d3.json("data/cities.json"),
+        d3.json("data/landmarks.json")
     ]);
 
     allCities = cities;
+    allLandmarks = landmarks;
 
     // Contiguous 48 states, excluding Washington DC
     allStates = topojson
