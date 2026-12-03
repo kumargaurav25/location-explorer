@@ -3,12 +3,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <title>Find the Place - USA Edition</title>
+    <title>Location Explorer - Find the Place</title>
 
-   <link rel="stylesheet" href="style.css?v=3">
-   <link rel="icon" href="data:,">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css?v=4">
 
     <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
     <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
@@ -18,7 +19,16 @@
 
     <header>
         <h1>Location Explorer</h1>
-        <h2>Find the Place - USA Edition</h2>
+        <h2 id="edition-title">Find the Place</h2>
+
+        <div class="country-selector">
+            <label for="country">Choose a country:</label>
+
+            <select id="country">
+                <option value="usa">USA</option>
+                <option value="india">India</option>
+            </select>
+        </div>
     </header>
 
     <main>
@@ -30,16 +40,14 @@
 
         <h2 id="question">Loading game...</h2>
 
-        <p id="instructions">
-            Click on the map to locate the city.
-        </p>
+        <p id="instructions"></p>
 
         <svg id="map" viewBox="0 0 960 600"></svg>
 
         <p id="coordinates"></p>
 
         <button id="next-button" hidden>
-            Next City
+            Next Question
         </button>
 
         <button id="restart-button" hidden>
@@ -48,7 +56,7 @@
 
     </main>
 
-    <script src="game.js?v=5"></script>
+    <script src="game.js?v=7"></script>
 
 </body>
 </html>

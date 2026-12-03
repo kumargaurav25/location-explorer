@@ -4,10 +4,39 @@ const svg = d3.select("#map");
 const width = 960;
 const height = 600;
 
-const projection = d3.geoAlbers();
+let projection = d3.geoAlbers();
 const path = d3.geoPath(projection);
 
 const TOTAL_QUESTIONS = 10;
+
+let currentCountry = "usa";
+let loading = false;
+
+const countrySelector = document.getElementById("country");
+
+const countryConfig = {
+    usa: {
+        name: "USA",
+        map: "data/us-states.json",
+        cities: "data/cities.json",
+        landmarks: "data/landmarks.json",
+        projection: () => d3.geoAlbers()
+    },
+
+    india: {
+        name: "India",
+        map: "data/india-states-simple.json",
+        cities: "data/india-cities.json",
+        landmarks: "data/india-landmarks.json",
+        projection: () => d3.geoMercator()
+    }
+};
+
+// Indian union territory LGD codes
+const indiaUnionTerritories = [
+    1, 4, 7, 31, 34, 35, 37, 38
+];
+
 
 // Game state
 let allCities = [];
@@ -66,7 +95,9 @@ function calculateScore(distance) {
 function startGame() {
 
     // Select 3 random states
-    const stateQuestions = d3.shuffle([...allStates])
+    const stateQuestions = d3.shuffle(
+        allStates.filter(state => state.eligible)
+    )
         .slice(0, 3)
         .map(state => ({
             type: "state",
@@ -316,7 +347,7 @@ function completeAnswer(points) {
 // Route the guess based on question type
 function handleGuess(event) {
 
-    if (answered || gameFinished) {
+    if (loading || answered || gameFinished) {
         return;
     }
 
@@ -365,7 +396,7 @@ function finishGame() {
     progressElement.textContent = "10 of 10 completed";
 
     instructions.textContent =
-        "You have completed the USA geography challenge.";
+        `You have completed the ${countryConfig[currentCountry].name} geography challenge.`;
 
     resultElement.textContent =
         `Final Score: ${totalScore} / 1000`;
@@ -376,52 +407,197 @@ function finishGame() {
 
 
 // Load map and city data
-async function loadGame() {
 
-    
-    const [us, cities, landmarks] = await Promise.all([
-        d3.json("data/us-states.json"),
-        d3.json("data/cities.json"),
-        d3.json("data/landmarks.json")
-    ]);
+// Normalize India map features for our game engine
+function normalizeIndiaFeature(feature, index) {
 
-    allCities = cities;
-    allLandmarks = landmarks;
+    const code = Number(feature.properties.State_LGD);
 
-    // Contiguous 48 states, excluding Washington DC
-    allStates = topojson
-        .feature(us, us.objects.states)
-        .features
-        .filter(state => {
-            return Number(state.id) <= 56 &&
-                   ![2, 11, 15].includes(Number(state.id));
-        });
+    const name = feature.properties.STATE_C
+        .toLowerCase()
+        .replace(/\b\w/g, letter => letter.toUpperCase());
 
-    projection.fitExtent(
-        [[25, 25], [width - 25, height - 25]],
-        {
-            type: "FeatureCollection",
-            features: allStates
-        }
-    );
+    return {
+        ...feature,
 
-    svg.selectAll("path")
-        .data(allStates)
-        .join("path")
-        .attr("class", "state")
-        .attr("d", path);
+        // Disputed regions share code 0,
+        // so give each a separate identifier.
+        id: code === 0 ? `disputed-${index}` : String(code),
 
-    svg.on("click", handleGuess);
+        properties: {
+            ...feature.properties,
+            name: name
+        },
 
-    nextButton.addEventListener("click", nextQuestion);
-
-    restartButton.addEventListener("click", startGame);
-
-    startGame();
+        eligible:
+            code !== 0 &&
+            !indiaUnionTerritories.includes(code)
+    };
 }
 
 
-loadGame().catch(error => {
-    console.error(error);
-    questionElement.textContent = "Unable to load game.";
+// Ensure polygon winding is compatible with D3
+function normalizeGeometry(feature) {
+
+    const geometry = feature.geometry;
+
+    function fixPolygon(coordinates) {
+
+        const polygon = {
+            type: "Polygon",
+            coordinates: coordinates
+        };
+
+        if (d3.geoArea(polygon) > 2 * Math.PI) {
+            return coordinates.map(ring =>
+                [...ring].reverse()
+            );
+        }
+
+        return coordinates;
+    }
+
+    if (geometry.type === "Polygon") {
+
+        geometry.coordinates =
+            fixPolygon(geometry.coordinates);
+
+    } else if (geometry.type === "MultiPolygon") {
+
+        geometry.coordinates =
+            geometry.coordinates.map(fixPolygon);
+    }
+
+    return feature;
+}
+
+
+// Load selected country
+async function loadGame() {
+
+    loading = true;
+    countrySelector.disabled = true;
+
+    gameFinished = true;
+
+    nextButton.hidden = true;
+    restartButton.hidden = true;
+
+    questionElement.textContent = "Loading game...";
+    instructions.textContent = "";
+    resultElement.textContent = "";
+
+    svg.selectAll("*").remove();
+
+    const config = countryConfig[currentCountry];
+
+    try {
+
+        const [mapData, cities, landmarks] =
+            await Promise.all([
+                d3.json(config.map),
+                d3.json(config.cities),
+                d3.json(config.landmarks)
+            ]);
+
+        allCities = cities;
+        allLandmarks = landmarks;
+
+        if (currentCountry === "usa") {
+
+            allStates = topojson
+                .feature(
+                    mapData,
+                    mapData.objects.states
+                )
+                .features
+                .filter(state => {
+                    return Number(state.id) <= 56 &&
+                        ![2, 11, 15].includes(
+                            Number(state.id)
+                        );
+                })
+                .map(state => ({
+                    ...state,
+                    eligible: true
+                }));
+
+        } else {
+
+            allStates = mapData.features
+                .map(normalizeIndiaFeature)
+                .map(normalizeGeometry);
+        }
+
+        // Select the correct map projection
+        projection = config.projection();
+
+        projection.fitExtent(
+            [[25, 25], [width - 25, height - 25]],
+            {
+                type: "FeatureCollection",
+                features: allStates
+            }
+        );
+
+        path.projection(projection);
+
+        // Draw country boundaries
+        svg.selectAll("path")
+            .data(allStates)
+            .join("path")
+            .attr("class", "state")
+            .attr("d", path);
+
+        document.getElementById("edition-title")
+            .textContent =
+                `Find the Place - ${config.name} Edition`;
+
+        console.log("Country:", config.name);
+
+        console.log(
+            "Eligible states:",
+            allStates.filter(s => s.eligible).length
+        );
+
+        console.log("Cities:", allCities.length);
+        console.log("Landmarks:", allLandmarks.length);
+
+        startGame();
+
+    } catch (error) {
+
+        console.error(error);
+
+        questionElement.textContent =
+            "Unable to load game.";
+
+        instructions.textContent =
+            "Please refresh or select another country.";
+
+    } finally {
+
+        loading = false;
+        countrySelector.disabled = false;
+    }
+}
+
+
+// Register event handlers once
+svg.on("click", handleGuess);
+
+nextButton.addEventListener("click", nextQuestion);
+
+restartButton.addEventListener("click", startGame);
+
+countrySelector.addEventListener("change", () => {
+
+    currentCountry = countrySelector.value;
+
+    loadGame();
 });
+
+
+// Initial game
+loadGame();
+

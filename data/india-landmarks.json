@@ -1,0 +1,122 @@
+[
+    {
+        "name": "Taj Mahal",
+        "state": "Uttar Pradesh",
+        "latitude": 27.1751,
+        "longitude": 78.0421
+    },
+    {
+        "name": "Golden Temple",
+        "state": "Punjab",
+        "latitude": 31.62,
+        "longitude": 74.8765
+    },
+    {
+        "name": "India Gate",
+        "state": "Delhi",
+        "latitude": 28.6129,
+        "longitude": 77.2295
+    },
+    {
+        "name": "Gateway of India",
+        "state": "Maharashtra",
+        "latitude": 18.922,
+        "longitude": 72.8347
+    },
+    {
+        "name": "Charminar",
+        "state": "Telangana",
+        "latitude": 17.3616,
+        "longitude": 78.4747
+    },
+    {
+        "name": "Hawa Mahal",
+        "state": "Rajasthan",
+        "latitude": 26.9239,
+        "longitude": 75.8267
+    },
+    {
+        "name": "Qutub Minar",
+        "state": "Delhi",
+        "latitude": 28.5245,
+        "longitude": 77.1855
+    },
+    {
+        "name": "Red Fort",
+        "state": "Delhi",
+        "latitude": 28.6562,
+        "longitude": 77.241
+    },
+    {
+        "name": "Statue of Unity",
+        "state": "Gujarat",
+        "latitude": 21.838,
+        "longitude": 73.7191
+    },
+    {
+        "name": "Konark Sun Temple",
+        "state": "Odisha",
+        "latitude": 19.8876,
+        "longitude": 86.0945
+    },
+    {
+        "name": "Ajanta Caves",
+        "state": "Maharashtra",
+        "latitude": 20.5519,
+        "longitude": 75.7033
+    },
+    {
+        "name": "Ellora Caves",
+        "state": "Maharashtra",
+        "latitude": 20.0268,
+        "longitude": 75.1771
+    },
+    {
+        "name": "Mysore Palace",
+        "state": "Karnataka",
+        "latitude": 12.3052,
+        "longitude": 76.6552
+    },
+    {
+        "name": "Meenakshi Temple",
+        "state": "Tamil Nadu",
+        "latitude": 9.9195,
+        "longitude": 78.1193
+    },
+    {
+        "name": "Victoria Memorial",
+        "state": "West Bengal",
+        "latitude": 22.5448,
+        "longitude": 88.3426
+    },
+    {
+        "name": "Sanchi Stupa",
+        "state": "Madhya Pradesh",
+        "latitude": 23.4793,
+        "longitude": 77.7397
+    },
+    {
+        "name": "Mahabodhi Temple",
+        "state": "Bihar",
+        "latitude": 24.6959,
+        "longitude": 84.9911
+    },
+    {
+        "name": "Jagannath Temple",
+        "state": "Odisha",
+        "latitude": 19.8048,
+        "longitude": 85.8179
+    },
+    {
+        "name": "Hampi (Virupaksha Temple)",
+        "state": "Karnataka",
+        "latitude": 15.335,
+        "longitude": 76.46
+    },
+    {
+        "name": "Vivekananda Rock Memorial",
+        "state": "Tamil Nadu",
+        "latitude": 8.078,
+        "longitude": 77.5552
+    }
+]

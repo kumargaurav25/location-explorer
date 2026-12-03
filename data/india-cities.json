@@ -1,0 +1,182 @@
+[
+    {
+        "name": "New Delhi",
+        "state": "Delhi",
+        "latitude": 28.6139,
+        "longitude": 77.209
+    },
+    {
+        "name": "Mumbai",
+        "state": "Maharashtra",
+        "latitude": 19.076,
+        "longitude": 72.8777
+    },
+    {
+        "name": "Kolkata",
+        "state": "West Bengal",
+        "latitude": 22.5726,
+        "longitude": 88.3639
+    },
+    {
+        "name": "Chennai",
+        "state": "Tamil Nadu",
+        "latitude": 13.0827,
+        "longitude": 80.2707
+    },
+    {
+        "name": "Bengaluru",
+        "state": "Karnataka",
+        "latitude": 12.9716,
+        "longitude": 77.5946
+    },
+    {
+        "name": "Hyderabad",
+        "state": "Telangana",
+        "latitude": 17.385,
+        "longitude": 78.4867
+    },
+    {
+        "name": "Ahmedabad",
+        "state": "Gujarat",
+        "latitude": 23.0225,
+        "longitude": 72.5714
+    },
+    {
+        "name": "Pune",
+        "state": "Maharashtra",
+        "latitude": 18.5204,
+        "longitude": 73.8567
+    },
+    {
+        "name": "Jaipur",
+        "state": "Rajasthan",
+        "latitude": 26.9124,
+        "longitude": 75.7873
+    },
+    {
+        "name": "Lucknow",
+        "state": "Uttar Pradesh",
+        "latitude": 26.8467,
+        "longitude": 80.9462
+    },
+    {
+        "name": "Patna",
+        "state": "Bihar",
+        "latitude": 25.5941,
+        "longitude": 85.1376
+    },
+    {
+        "name": "Bhopal",
+        "state": "Madhya Pradesh",
+        "latitude": 23.2599,
+        "longitude": 77.4126
+    },
+    {
+        "name": "Ranchi",
+        "state": "Jharkhand",
+        "latitude": 23.3441,
+        "longitude": 85.3096
+    },
+    {
+        "name": "Bhubaneswar",
+        "state": "Odisha",
+        "latitude": 20.2961,
+        "longitude": 85.8245
+    },
+    {
+        "name": "Guwahati",
+        "state": "Assam",
+        "latitude": 26.1445,
+        "longitude": 91.7362
+    },
+    {
+        "name": "Chandigarh",
+        "state": "Chandigarh",
+        "latitude": 30.7333,
+        "longitude": 76.7794
+    },
+    {
+        "name": "Amritsar",
+        "state": "Punjab",
+        "latitude": 31.634,
+        "longitude": 74.8723
+    },
+    {
+        "name": "Srinagar",
+        "state": "Jammu and Kashmir",
+        "latitude": 34.0837,
+        "longitude": 74.7973
+    },
+    {
+        "name": "Shimla",
+        "state": "Himachal Pradesh",
+        "latitude": 31.1048,
+        "longitude": 77.1734
+    },
+    {
+        "name": "Dehradun",
+        "state": "Uttarakhand",
+        "latitude": 30.3165,
+        "longitude": 78.0322
+    },
+    {
+        "name": "Varanasi",
+        "state": "Uttar Pradesh",
+        "latitude": 25.3176,
+        "longitude": 82.9739
+    },
+    {
+        "name": "Agra",
+        "state": "Uttar Pradesh",
+        "latitude": 27.1767,
+        "longitude": 78.0081
+    },
+    {
+        "name": "Surat",
+        "state": "Gujarat",
+        "latitude": 21.1702,
+        "longitude": 72.8311
+    },
+    {
+        "name": "Nagpur",
+        "state": "Maharashtra",
+        "latitude": 21.1458,
+        "longitude": 79.0882
+    },
+    {
+        "name": "Indore",
+        "state": "Madhya Pradesh",
+        "latitude": 22.7196,
+        "longitude": 75.8577
+    },
+    {
+        "name": "Kochi",
+        "state": "Kerala",
+        "latitude": 9.9312,
+        "longitude": 76.2673
+    },
+    {
+        "name": "Thiruvananthapuram",
+        "state": "Kerala",
+        "latitude": 8.5241,
+        "longitude": 76.9366
+    },
+    {
+        "name": "Visakhapatnam",
+        "state": "Andhra Pradesh",
+        "latitude": 17.6868,
+        "longitude": 83.2185
+    },
+    {
+        "name": "Panaji",
+        "state": "Goa",
+        "latitude": 15.4909,
+        "longitude": 73.8278
+    },
+    {
+        "name": "Darjeeling",
+        "state": "West Bengal",
+        "latitude": 27.041,
+        "longitude": 88.2663
+    }
+]
