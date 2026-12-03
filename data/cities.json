@@ -1,33 +1,602 @@
-
 [
-    {"name": "New York", "state": "NY", "latitude": 40.7128, "longitude": -74.0060},
-    {"name": "Los Angeles", "state": "CA", "latitude": 34.0522, "longitude": -118.2437},
-    {"name": "Chicago", "state": "IL", "latitude": 41.8781, "longitude": -87.6298},
-    {"name": "Houston", "state": "TX", "latitude": 29.7604, "longitude": -95.3698},
-    {"name": "Phoenix", "state": "AZ", "latitude": 33.4484, "longitude": -112.0740},
-    {"name": "Philadelphia", "state": "PA", "latitude": 39.9526, "longitude": -75.1652},
-    {"name": "San Antonio", "state": "TX", "latitude": 29.4241, "longitude": -98.4936},
-    {"name": "San Diego", "state": "CA", "latitude": 32.7157, "longitude": -117.1611},
-    {"name": "Dallas", "state": "TX", "latitude": 32.7767, "longitude": -96.7970},
-    {"name": "Austin", "state": "TX", "latitude": 30.2672, "longitude": -97.7431},
-    {"name": "Seattle", "state": "WA", "latitude": 47.6062, "longitude": -122.3321},
-    {"name": "Denver", "state": "CO", "latitude": 39.7392, "longitude": -104.9903},
-    {"name": "Boston", "state": "MA", "latitude": 42.3601, "longitude": -71.0589},
-    {"name": "Las Vegas", "state": "NV", "latitude": 36.1699, "longitude": -115.1398},
-    {"name": "Miami", "state": "FL", "latitude": 25.7617, "longitude": -80.1918},
-    {"name": "Atlanta", "state": "GA", "latitude": 33.7490, "longitude": -84.3880},
-    {"name": "Sacramento", "state": "CA", "latitude": 38.5816, "longitude": -121.4944},
-    {"name": "San Francisco", "state": "CA", "latitude": 37.7749, "longitude": -122.4194},
-    {"name": "Portland", "state": "OR", "latitude": 45.5152, "longitude": -122.6784},
-    {"name": "Detroit", "state": "MI", "latitude": 42.3314, "longitude": -83.0458},
-    {"name": "Minneapolis", "state": "MN", "latitude": 44.9778, "longitude": -93.2650},
-    {"name": "New Orleans", "state": "LA", "latitude": 29.9511, "longitude": -90.0715},
-    {"name": "Nashville", "state": "TN", "latitude": 36.1627, "longitude": -86.7816},
-    {"name": "Salt Lake City", "state": "UT", "latitude": 40.7608, "longitude": -111.8910},
-    {"name": "Indianapolis", "state": "IN", "latitude": 39.7684, "longitude": -86.1581},
-    {"name": "Charlotte", "state": "NC", "latitude": 35.2271, "longitude": -80.8431},
-    {"name": "Kansas City", "state": "MO", "latitude": 39.0997, "longitude": -94.5786},
-    {"name": "St. Louis", "state": "MO", "latitude": 38.6270, "longitude": -90.1994},
-    {"name": "Orlando", "state": "FL", "latitude": 28.5383, "longitude": -81.3792},
-    {"name": "Washington DC", "state": "DC", "latitude": 38.9072, "longitude": -77.0369}
+    {
+        "name": "New York",
+        "state": "NY",
+        "latitude": 40.7128,
+        "longitude": -74.006
+    },
+    {
+        "name": "Los Angeles",
+        "state": "CA",
+        "latitude": 34.0522,
+        "longitude": -118.2437
+    },
+    {
+        "name": "Chicago",
+        "state": "IL",
+        "latitude": 41.8781,
+        "longitude": -87.6298
+    },
+    {
+        "name": "Houston",
+        "state": "TX",
+        "latitude": 29.7604,
+        "longitude": -95.3698
+    },
+    {
+        "name": "Phoenix",
+        "state": "AZ",
+        "latitude": 33.4484,
+        "longitude": -112.074
+    },
+    {
+        "name": "Philadelphia",
+        "state": "PA",
+        "latitude": 39.9526,
+        "longitude": -75.1652
+    },
+    {
+        "name": "San Antonio",
+        "state": "TX",
+        "latitude": 29.4241,
+        "longitude": -98.4936
+    },
+    {
+        "name": "San Diego",
+        "state": "CA",
+        "latitude": 32.7157,
+        "longitude": -117.1611
+    },
+    {
+        "name": "Dallas",
+        "state": "TX",
+        "latitude": 32.7767,
+        "longitude": -96.797
+    },
+    {
+        "name": "Austin",
+        "state": "TX",
+        "latitude": 30.2672,
+        "longitude": -97.7431
+    },
+    {
+        "name": "Seattle",
+        "state": "WA",
+        "latitude": 47.6062,
+        "longitude": -122.3321
+    },
+    {
+        "name": "Denver",
+        "state": "CO",
+        "latitude": 39.7392,
+        "longitude": -104.9903
+    },
+    {
+        "name": "Boston",
+        "state": "MA",
+        "latitude": 42.3601,
+        "longitude": -71.0589
+    },
+    {
+        "name": "Las Vegas",
+        "state": "NV",
+        "latitude": 36.1699,
+        "longitude": -115.1398
+    },
+    {
+        "name": "Miami",
+        "state": "FL",
+        "latitude": 25.7617,
+        "longitude": -80.1918
+    },
+    {
+        "name": "Atlanta",
+        "state": "GA",
+        "latitude": 33.749,
+        "longitude": -84.388
+    },
+    {
+        "name": "Sacramento",
+        "state": "CA",
+        "latitude": 38.5816,
+        "longitude": -121.4944
+    },
+    {
+        "name": "San Francisco",
+        "state": "CA",
+        "latitude": 37.7749,
+        "longitude": -122.4194
+    },
+    {
+        "name": "Portland",
+        "state": "OR",
+        "latitude": 45.5152,
+        "longitude": -122.6784
+    },
+    {
+        "name": "Detroit",
+        "state": "MI",
+        "latitude": 42.3314,
+        "longitude": -83.0458
+    },
+    {
+        "name": "Minneapolis",
+        "state": "MN",
+        "latitude": 44.9778,
+        "longitude": -93.265
+    },
+    {
+        "name": "New Orleans",
+        "state": "LA",
+        "latitude": 29.9511,
+        "longitude": -90.0715
+    },
+    {
+        "name": "Nashville",
+        "state": "TN",
+        "latitude": 36.1627,
+        "longitude": -86.7816
+    },
+    {
+        "name": "Salt Lake City",
+        "state": "UT",
+        "latitude": 40.7608,
+        "longitude": -111.891
+    },
+    {
+        "name": "Indianapolis",
+        "state": "IN",
+        "latitude": 39.7684,
+        "longitude": -86.1581
+    },
+    {
+        "name": "Charlotte",
+        "state": "NC",
+        "latitude": 35.2271,
+        "longitude": -80.8431
+    },
+    {
+        "name": "Kansas City",
+        "state": "MO",
+        "latitude": 39.0997,
+        "longitude": -94.5786
+    },
+    {
+        "name": "St. Louis",
+        "state": "MO",
+        "latitude": 38.627,
+        "longitude": -90.1994
+    },
+    {
+        "name": "Orlando",
+        "state": "FL",
+        "latitude": 28.5383,
+        "longitude": -81.3792
+    },
+    {
+        "name": "Washington DC",
+        "state": "DC",
+        "latitude": 38.9072,
+        "longitude": -77.0369
+    },
+    {
+        "name": "San Jose",
+        "state": "CA",
+        "latitude": 37.3382,
+        "longitude": -121.8863
+    },
+    {
+        "name": "Fresno",
+        "state": "CA",
+        "latitude": 36.7378,
+        "longitude": -119.7871
+    },
+    {
+        "name": "Bakersfield",
+        "state": "CA",
+        "latitude": 35.3733,
+        "longitude": -119.0187
+    },
+    {
+        "name": "Oakland",
+        "state": "CA",
+        "latitude": 37.8044,
+        "longitude": -122.2712
+    },
+    {
+        "name": "Santa Barbara",
+        "state": "CA",
+        "latitude": 34.4208,
+        "longitude": -119.6982
+    },
+    {
+        "name": "Palm Springs",
+        "state": "CA",
+        "latitude": 33.8303,
+        "longitude": -116.5453
+    },
+    {
+        "name": "Reno",
+        "state": "NV",
+        "latitude": 39.5296,
+        "longitude": -119.8138
+    },
+    {
+        "name": "Carson City",
+        "state": "NV",
+        "latitude": 39.1638,
+        "longitude": -119.7674
+    },
+    {
+        "name": "Tucson",
+        "state": "AZ",
+        "latitude": 32.2226,
+        "longitude": -110.9747
+    },
+    {
+        "name": "Flagstaff",
+        "state": "AZ",
+        "latitude": 35.1983,
+        "longitude": -111.6513
+    },
+    {
+        "name": "Albuquerque",
+        "state": "NM",
+        "latitude": 35.0844,
+        "longitude": -106.6504
+    },
+    {
+        "name": "Santa Fe",
+        "state": "NM",
+        "latitude": 35.687,
+        "longitude": -105.9378
+    },
+    {
+        "name": "Colorado Springs",
+        "state": "CO",
+        "latitude": 38.8339,
+        "longitude": -104.8214
+    },
+    {
+        "name": "Boulder",
+        "state": "CO",
+        "latitude": 40.015,
+        "longitude": -105.2705
+    },
+    {
+        "name": "Provo",
+        "state": "UT",
+        "latitude": 40.2338,
+        "longitude": -111.6585
+    },
+    {
+        "name": "Boise",
+        "state": "ID",
+        "latitude": 43.615,
+        "longitude": -116.2023
+    },
+    {
+        "name": "Spokane",
+        "state": "WA",
+        "latitude": 47.6588,
+        "longitude": -117.426
+    },
+    {
+        "name": "Tacoma",
+        "state": "WA",
+        "latitude": 47.2529,
+        "longitude": -122.4443
+    },
+    {
+        "name": "Olympia",
+        "state": "WA",
+        "latitude": 47.0379,
+        "longitude": -122.9007
+    },
+    {
+        "name": "Salem",
+        "state": "OR",
+        "latitude": 44.9429,
+        "longitude": -123.0351
+    },
+    {
+        "name": "Eugene",
+        "state": "OR",
+        "latitude": 44.0521,
+        "longitude": -123.0868
+    },
+    {
+        "name": "Bend",
+        "state": "OR",
+        "latitude": 44.0582,
+        "longitude": -121.3153
+    },
+    {
+        "name": "Billings",
+        "state": "MT",
+        "latitude": 45.7833,
+        "longitude": -108.5007
+    },
+    {
+        "name": "Helena",
+        "state": "MT",
+        "latitude": 46.5891,
+        "longitude": -112.0391
+    },
+    {
+        "name": "Cheyenne",
+        "state": "WY",
+        "latitude": 41.14,
+        "longitude": -104.8202
+    },
+    {
+        "name": "Casper",
+        "state": "WY",
+        "latitude": 42.8501,
+        "longitude": -106.3252
+    },
+    {
+        "name": "Fargo",
+        "state": "ND",
+        "latitude": 46.8772,
+        "longitude": -96.7898
+    },
+    {
+        "name": "Bismarck",
+        "state": "ND",
+        "latitude": 46.8083,
+        "longitude": -100.7837
+    },
+    {
+        "name": "Sioux Falls",
+        "state": "SD",
+        "latitude": 43.5446,
+        "longitude": -96.7311
+    },
+    {
+        "name": "Rapid City",
+        "state": "SD",
+        "latitude": 44.0805,
+        "longitude": -103.231
+    },
+    {
+        "name": "Omaha",
+        "state": "NE",
+        "latitude": 41.2565,
+        "longitude": -95.9345
+    },
+    {
+        "name": "Lincoln",
+        "state": "NE",
+        "latitude": 40.8136,
+        "longitude": -96.7026
+    },
+    {
+        "name": "Wichita",
+        "state": "KS",
+        "latitude": 37.6872,
+        "longitude": -97.3301
+    },
+    {
+        "name": "Topeka",
+        "state": "KS",
+        "latitude": 39.0473,
+        "longitude": -95.6752
+    },
+    {
+        "name": "Oklahoma City",
+        "state": "OK",
+        "latitude": 35.4676,
+        "longitude": -97.5164
+    },
+    {
+        "name": "Tulsa",
+        "state": "OK",
+        "latitude": 36.154,
+        "longitude": -95.9928
+    },
+    {
+        "name": "El Paso",
+        "state": "TX",
+        "latitude": 31.7619,
+        "longitude": -106.485
+    },
+    {
+        "name": "Fort Worth",
+        "state": "TX",
+        "latitude": 32.7555,
+        "longitude": -97.3308
+    },
+    {
+        "name": "Corpus Christi",
+        "state": "TX",
+        "latitude": 27.8006,
+        "longitude": -97.3964
+    },
+    {
+        "name": "Amarillo",
+        "state": "TX",
+        "latitude": 35.222,
+        "longitude": -101.8313
+    },
+    {
+        "name": "Des Moines",
+        "state": "IA",
+        "latitude": 41.5868,
+        "longitude": -93.625
+    },
+    {
+        "name": "Milwaukee",
+        "state": "WI",
+        "latitude": 43.0389,
+        "longitude": -87.9065
+    },
+    {
+        "name": "Madison",
+        "state": "WI",
+        "latitude": 43.0731,
+        "longitude": -89.4012
+    },
+    {
+        "name": "Duluth",
+        "state": "MN",
+        "latitude": 46.7867,
+        "longitude": -92.1005
+    },
+    {
+        "name": "Grand Rapids",
+        "state": "MI",
+        "latitude": 42.9634,
+        "longitude": -85.6681
+    },
+    {
+        "name": "Cleveland",
+        "state": "OH",
+        "latitude": 41.4993,
+        "longitude": -81.6944
+    },
+    {
+        "name": "Columbus",
+        "state": "OH",
+        "latitude": 39.9612,
+        "longitude": -82.9988
+    },
+    {
+        "name": "Cincinnati",
+        "state": "OH",
+        "latitude": 39.1031,
+        "longitude": -84.512
+    },
+    {
+        "name": "Louisville",
+        "state": "KY",
+        "latitude": 38.2527,
+        "longitude": -85.7585
+    },
+    {
+        "name": "Lexington",
+        "state": "KY",
+        "latitude": 38.0406,
+        "longitude": -84.5037
+    },
+    {
+        "name": "Memphis",
+        "state": "TN",
+        "latitude": 35.1495,
+        "longitude": -90.049
+    },
+    {
+        "name": "Knoxville",
+        "state": "TN",
+        "latitude": 35.9606,
+        "longitude": -83.9207
+    },
+    {
+        "name": "Little Rock",
+        "state": "AR",
+        "latitude": 34.7465,
+        "longitude": -92.2896
+    },
+    {
+        "name": "Jackson",
+        "state": "MS",
+        "latitude": 32.2988,
+        "longitude": -90.1848
+    },
+    {
+        "name": "Baton Rouge",
+        "state": "LA",
+        "latitude": 30.4515,
+        "longitude": -91.1871
+    },
+    {
+        "name": "Birmingham",
+        "state": "AL",
+        "latitude": 33.5186,
+        "longitude": -86.8104
+    },
+    {
+        "name": "Montgomery",
+        "state": "AL",
+        "latitude": 32.3792,
+        "longitude": -86.3077
+    },
+    {
+        "name": "Savannah",
+        "state": "GA",
+        "latitude": 32.0809,
+        "longitude": -81.0912
+    },
+    {
+        "name": "Tampa",
+        "state": "FL",
+        "latitude": 27.9506,
+        "longitude": -82.4572
+    },
+    {
+        "name": "Jacksonville",
+        "state": "FL",
+        "latitude": 30.3322,
+        "longitude": -81.6557
+    },
+    {
+        "name": "Charleston",
+        "state": "SC",
+        "latitude": 32.7765,
+        "longitude": -79.9311
+    },
+    {
+        "name": "Raleigh",
+        "state": "NC",
+        "latitude": 35.7796,
+        "longitude": -78.6382
+    },
+    {
+        "name": "Richmond",
+        "state": "VA",
+        "latitude": 37.5407,
+        "longitude": -77.436
+    },
+    {
+        "name": "Charleston",
+        "state": "WV",
+        "latitude": 38.3498,
+        "longitude": -81.6326
+    },
+    {
+        "name": "Baltimore",
+        "state": "MD",
+        "latitude": 39.2904,
+        "longitude": -76.6122
+    },
+    {
+        "name": "Pittsburgh",
+        "state": "PA",
+        "latitude": 40.4406,
+        "longitude": -79.9959
+    },
+    {
+        "name": "Buffalo",
+        "state": "NY",
+        "latitude": 42.8864,
+        "longitude": -78.8784
+    },
+    {
+        "name": "Providence",
+        "state": "RI",
+        "latitude": 41.824,
+        "longitude": -71.4128
+    },
+    {
+        "name": "Burlington",
+        "state": "VT",
+        "latitude": 44.4759,
+        "longitude": -73.2121
+    },
+    {
+        "name": "Portland",
+        "state": "ME",
+        "latitude": 43.6591,
+        "longitude": -70.2568
+    }
 ]

@@ -85,8 +85,13 @@ function showQuestion() {
 
     const city = selectedCities[currentQuestion];
 
-    questionElement.textContent =
-        `Where is ${city.name}?`;
+    const duplicateName = allCities.filter(
+    c => c.name === city.name
+).length > 1;
+
+questionElement.textContent = duplicateName
+    ? `Where is ${city.name}, ${city.state}?`
+    : `Where is ${city.name}?`;
 
     progressElement.textContent =
         `Question ${currentQuestion + 1} of ${TOTAL_QUESTIONS}`;
