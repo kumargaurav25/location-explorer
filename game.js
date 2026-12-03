@@ -11,7 +11,8 @@ const TOTAL_QUESTIONS = 10;
 
 // Game state
 let allCities = [];
-let selectedCities = [];
+let allStates = [];
+let questions = [];
 let currentQuestion = 0;
 let totalScore = 0;
 let answered = false;
@@ -27,7 +28,7 @@ const nextButton = document.getElementById("next-button");
 const restartButton = document.getElementById("restart-button");
 
 
-// Calculate geographical distance in miles
+// Calculate distance in miles
 function calculateDistance(lat1, lon1, lat2, lon2) {
 
     const R = 3958.8;
@@ -46,7 +47,7 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
 }
 
 
-// Calculate points
+// City scoring
 function calculateScore(distance) {
 
     if (distance <= 25) return 100;
@@ -62,8 +63,30 @@ function calculateScore(distance) {
 // Start a new game
 function startGame() {
 
-    selectedCities = d3.shuffle([...allCities])
-        .slice(0, TOTAL_QUESTIONS);
+    // Select 5 random states
+    const stateQuestions = d3.shuffle([...allStates])
+        .slice(0, 5)
+        .map(state => ({
+            type: "state",
+            name: state.properties.name,
+            id: state.id
+        }));
+
+    // Select 5 cities from the original 30
+    const cityQuestions = d3.shuffle(allCities.slice(0, 30))
+        .slice(0, 5)
+        .map(city => ({
+            ...city,
+            type: "city"
+        }));
+
+    // Alternate between states and cities
+    questions = [];
+
+    for (let i = 0; i < 5; i++) {
+        questions.push(stateQuestions[i]);
+        questions.push(cityQuestions[i]);
+    }
 
     currentQuestion = 0;
     totalScore = 0;
@@ -76,22 +99,27 @@ function startGame() {
 }
 
 
+// Clear previous answer
+function clearMap() {
+
+    svg.selectAll(".game-result").remove();
+
+    svg.selectAll(".state")
+        .style("fill", null);
+}
+
+
 // Display current question
 function showQuestion() {
 
     answered = false;
 
-    svg.selectAll(".game-result").remove();
+    clearMap();
 
-    const city = selectedCities[currentQuestion];
+    const question = questions[currentQuestion];
 
-    const duplicateName = allCities.filter(
-    c => c.name === city.name
-).length > 1;
-
-questionElement.textContent = duplicateName
-    ? `Where is ${city.name}, ${city.state}?`
-    : `Where is ${city.name}?`;
+    questionElement.textContent =
+        `Where is ${question.name}?`;
 
     progressElement.textContent =
         `Question ${currentQuestion + 1} of ${TOTAL_QUESTIONS}`;
@@ -100,7 +128,9 @@ questionElement.textContent = duplicateName
         `Score: ${totalScore}`;
 
     instructions.textContent =
-        "Click on the map to locate the city.";
+        question.type === "state"
+            ? "Find the State — click inside the correct state."
+            : "Find the City — click on the city's location.";
 
     resultElement.textContent = "";
 
@@ -110,7 +140,7 @@ questionElement.textContent = duplicateName
 }
 
 
-// Draw a marker
+// Draw a city marker
 function drawMarker(x, y, color) {
 
     svg.append("circle")
@@ -125,37 +155,83 @@ function drawMarker(x, y, color) {
 }
 
 
-// Handle player's guess
-function handleGuess(event) {
+// Handle state questions
+function handleStateGuess(event, question) {
 
-    if (answered || gameFinished) {
+    // Ignore clicks outside state boundaries
+    if (!event.target.classList.contains("state")) {
         return;
     }
 
+    const selectedState = d3.select(event.target).datum();
+
     answered = true;
 
-    const city = selectedCities[currentQuestion];
+    const correct =
+        selectedState.id === question.id;
+
+    const points = correct ? 100 : 0;
+
+    // Highlight the selected state
+    if (!correct) {
+        svg.selectAll(".state")
+            .filter(d => d.id === selectedState.id)
+            .style("fill", "#ef7777");
+    }
+
+    // Highlight the correct state
+    svg.selectAll(".state")
+        .filter(d => d.id === question.id)
+        .style("fill", "#65b87a");
+
+    if (correct) {
+
+        resultElement.textContent =
+            `Correct! That's ${question.name}. +100 points`;
+
+    } else {
+
+        resultElement.textContent =
+            `You selected ${selectedState.properties.name}. ` +
+            `Correct answer: ${question.name}. +0 points`;
+    }
+
+    instructions.textContent =
+        correct
+            ? "Green: Correct state"
+            : "Red: Your guess | Green: Correct state";
+
+    completeAnswer(points);
+}
+
+
+// Handle city questions
+function handleCityGuess(event, question) {
 
     const [x, y] = d3.pointer(event, svg.node());
+
+    if (x < 0 || x > width || y < 0 || y > height) {
+        return;
+    }
 
     const [longitude, latitude] =
         projection.invert([x, y]);
 
     const [actualX, actualY] = projection([
-        city.longitude,
-        city.latitude
+        question.longitude,
+        question.latitude
     ]);
+
+    answered = true;
 
     const distance = calculateDistance(
         latitude,
         longitude,
-        city.latitude,
-        city.longitude
+        question.latitude,
+        question.longitude
     );
 
     const points = calculateScore(distance);
-
-    totalScore += points;
 
     // Connecting line
     svg.append("line")
@@ -169,39 +245,69 @@ function handleGuess(event) {
         .attr("stroke-dasharray", "6,4")
         .attr("pointer-events", "none");
 
-    // Player and actual city markers
+    // Player and actual location
     drawMarker(x, y, "red");
     drawMarker(actualX, actualY, "green");
 
     // City label
     svg.append("text")
         .attr("class", "game-result")
-        .attr("x", actualX + 12)
+        .attr("x", actualX > 750 ? actualX - 12 : actualX + 12)
         .attr("y", actualY - 10)
+        .attr("text-anchor", actualX > 750 ? "end" : "start")
         .attr("font-size", "15px")
         .attr("font-weight", "bold")
         .attr("fill", "green")
         .attr("pointer-events", "none")
-        .text(`${city.name}, ${city.state}`);
+        .text(`${question.name}, ${question.state}`);
 
     resultElement.textContent =
         `You were ${Math.round(distance)} miles away! ` +
         `Points earned: ${points}/100`;
 
-    scoreElement.textContent =
-        `Score: ${totalScore}`;
-
     instructions.textContent =
         "Red: Your guess | Green: Actual location";
+
+    completeAnswer(points);
+}
+
+
+// Update score after answering
+function completeAnswer(points) {
+
+    totalScore += points;
+
+    scoreElement.textContent =
+        `Score: ${totalScore}`;
 
     nextButton.textContent =
         currentQuestion === TOTAL_QUESTIONS - 1
             ? "See Results"
-            : "Next City";
+            : "Next Question";
 
     nextButton.hidden = false;
 
     svg.style("cursor", "default");
+}
+
+
+// Route the guess based on question type
+function handleGuess(event) {
+
+    if (answered || gameFinished) {
+        return;
+    }
+
+    const question = questions[currentQuestion];
+
+    if (question.type === "state") {
+
+        handleStateGuess(event, question);
+
+    } else {
+
+        handleCityGuess(event, question);
+    }
 }
 
 
@@ -215,26 +321,29 @@ function nextQuestion() {
     currentQuestion++;
 
     if (currentQuestion >= TOTAL_QUESTIONS) {
+
         finishGame();
+
     } else {
+
         showQuestion();
     }
 }
 
 
-// Display final results
+// Final results
 function finishGame() {
 
     gameFinished = true;
 
-    svg.selectAll(".game-result").remove();
+    clearMap();
 
     questionElement.textContent = "Game Complete!";
 
     progressElement.textContent = "10 of 10 completed";
 
     instructions.textContent =
-        "You have completed all 10 cities.";
+        "You have completed the USA geography challenge.";
 
     resultElement.textContent =
         `Final Score: ${totalScore} / 1000`;
@@ -254,24 +363,25 @@ async function loadGame() {
 
     allCities = cities;
 
-    const states = topojson
+    // Contiguous 48 states, excluding Washington DC
+    allStates = topojson
         .feature(us, us.objects.states)
         .features
         .filter(state => {
             return Number(state.id) <= 56 &&
-                   ![2, 15].includes(Number(state.id));
+                   ![2, 11, 15].includes(Number(state.id));
         });
 
     projection.fitExtent(
         [[25, 25], [width - 25, height - 25]],
         {
             type: "FeatureCollection",
-            features: states
+            features: allStates
         }
     );
 
     svg.selectAll("path")
-        .data(states)
+        .data(allStates)
         .join("path")
         .attr("class", "state")
         .attr("d", path);
