@@ -157,3 +157,153 @@ button[hidden] {
     font-weight: bold;
     cursor: pointer;
 }
+
+
+/* Game Summary */
+
+[hidden] {
+    display: none !important;
+}
+
+#game-summary {
+    max-width: 750px;
+    margin: 15px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.summary-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.summary-score {
+    font-size: 38px;
+    font-weight: bold;
+    color: #16324f;
+}
+
+.summary-subtitle {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.category-result {
+    margin-bottom: 18px;
+}
+
+.category-heading {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.category-bar {
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.category-fill {
+    height: 100%;
+    background: #38966b;
+    border-radius: 10px;
+}
+
+.summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.summary-table th,
+.summary-table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+.summary-table th {
+    background: #f5f7fa;
+}
+
+.summary-table td:last-child,
+.summary-table th:last-child {
+    text-align: right;
+}
+
+.points-good {
+    color: #168342;
+    font-weight: bold;
+}
+
+.points-average {
+    color: #b7791f;
+    font-weight: bold;
+}
+
+.points-low {
+    color: #c53030;
+    font-weight: bold;
+}
+
+.practice-note {
+    background: #f5f7fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+
+    #game-summary {
+        padding: 12px;
+    }
+
+    .summary-table {
+        font-size: 12px;
+    }
+
+    .summary-table th,
+    .summary-table td {
+        padding: 10px 4px;
+    }
+
+    .summary-score {
+        font-size: 30px;
+    }
+}
+
+/* Educational Location Review */
+
+button.review-link {
+    background: transparent;
+    color: #2563a6;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-size: inherit;
+    font-weight: bold;
+    text-align: left;
+    min-height: 32px;
+    width: auto;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+button.review-link:hover {
+    background: transparent;
+    color: #16324f;
+}
+
+#review-controls {
+    margin: 10px auto;
+}

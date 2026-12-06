@@ -37,6 +37,8 @@ const indiaUnionTerritories = [
     1, 4, 7, 31, 34, 35, 37, 38
 ];
 
+const summaryElement =
+    document.getElementById("game-summary");
 
 // Game state
 let allCities = [];
@@ -47,6 +49,7 @@ let currentQuestion = 0;
 let totalScore = 0;
 let answered = false;
 let gameFinished = false;
+let gameResults = [];
 
 // HTML elements
 const questionElement = document.getElementById("question");
@@ -56,6 +59,11 @@ const resultElement = document.getElementById("coordinates");
 const instructions = document.getElementById("instructions");
 const nextButton = document.getElementById("next-button");
 const restartButton = document.getElementById("restart-button");
+const reviewControls =
+    document.getElementById("review-controls");
+
+const backToSummaryButton =
+    document.getElementById("back-to-summary");
 
 
 // Calculate distance in miles
@@ -130,10 +138,16 @@ function startGame() {
 
     currentQuestion = 0;
     totalScore = 0;
+    gameResults = [];
     answered = false;
     gameFinished = false;
 
     restartButton.hidden = true;
+
+    summaryElement.hidden = true;
+    summaryElement.innerHTML = "";
+
+    svg.node().removeAttribute("hidden");
 
     showQuestion();
 }
@@ -253,7 +267,14 @@ function handleStateGuess(event, question) {
         correct
             ? "Green: Correct state"
             : "Red: Your guess | Green: Correct state";
-
+    gameResults.push({
+        name: question.name,
+        type: "state",
+        id: question.id,
+        correct: correct,
+        guessed: selectedState.properties.name,
+        points: points
+    });
     completeAnswer(points);
 }
 
@@ -320,7 +341,16 @@ function handleCityGuess(event, question) {
 
     instructions.textContent =
         "Red: Your guess | Green: Actual location";
-
+    gameResults.push({
+        name: question.name,
+        type: question.type,
+        location: question.state,
+        latitude: question.latitude,
+        longitude: question.longitude,
+        distance: Math.round(distance),
+        correct: points === 100,
+        points: points
+    });
     completeAnswer(points);
 }
 
@@ -384,26 +414,307 @@ function nextQuestion() {
 }
 
 
+function showGameSummary() {
+
+    const categories = [
+        { type: "state", label: "States" },
+        { type: "city", label: "Cities" },
+        { type: "landmark", label: "Landmarks" }
+    ];
+
+    const categoryResults = categories.map(category => {
+
+        const answers = gameResults.filter(
+            result => result.type === category.type
+        );
+
+        const points = answers.reduce(
+            (sum, result) => sum + result.points, 0
+        );
+
+        const maximum = answers.length * 100;
+
+        return {
+            label: category.label,
+            points: points,
+            maximum: maximum,
+            percentage: maximum
+                ? Math.round(points / maximum * 100)
+                : 0
+        };
+
+    }).filter(category => category.maximum > 0);
+
+    const maximumScore = gameResults.length * 100;
+
+    const percentage = maximumScore
+        ? Math.round(totalScore / maximumScore * 100)
+        : 0;
+
+    const perfectAnswers = gameResults.filter(
+        result => result.points === 100
+    ).length;
+
+    // Choose an encouraging message
+    let title;
+
+    if (percentage >= 90) {
+        title = "Outstanding, Explorer!";
+    } else if (percentage >= 75) {
+        title = "Excellent Work!";
+    } else if (percentage >= 50) {
+        title = "Well Done, Explorer!";
+    } else {
+        title = "Keep Exploring!";
+    }
+
+    // Escape values before inserting into HTML
+    const escapeHTML = value =>
+        String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+
+    // Category performance bars
+    const categoryHTML = categoryResults.map(category => `
+        <div class="category-result">
+            <div class="category-heading">
+                <span>${category.label}</span>
+                <span>
+                    ${category.points}/${category.maximum}
+                    (${category.percentage}%)
+                </span>
+            </div>
+
+            <div class="category-bar">
+                <div class="category-fill"
+                     style="width: ${category.percentage}%">
+                </div>
+            </div>
+        </div>
+    `).join("");
+
+    // Individual question results
+    const answersHTML = gameResults.map((result, index) => {
+
+        let feedback;
+
+        if (result.type === "state") {
+            feedback = result.correct
+                ? "Correct"
+                : `Selected ${result.guessed}`;
+        } else {
+            feedback = `${result.distance} mi away`;
+        }
+
+        const pointsClass =
+            result.points === 100 ? "points-good" :
+            result.points >= 50 ? "points-average" :
+            "points-low";
+
+        return `
+            <tr>
+                <td>
+                    <button class="review-link"
+                            data-review-index="${index}">
+                        ${escapeHTML(result.name)}
+                    </button>
+                    ${result.location
+                        ? `<br><small>${escapeHTML(result.location)}</small>`
+                        : ""}
+                </td>
+                <td>${escapeHTML(feedback)}</td>
+                <td class="${pointsClass}">
+                    ${result.points}/100
+                </td>
+            </tr>
+        `;
+
+    }).join("");
+
+    // Find weakest category
+    const weakest = [...categoryResults].sort(
+        (a, b) => a.percentage - b.percentage
+    )[0];
+
+    // Build summary
+    summaryElement.innerHTML = `
+
+        <div class="summary-header">
+
+            <h2>${title}</h2>
+
+            <div class="summary-score">
+                ${totalScore} / ${maximumScore}
+            </div>
+
+            <div class="summary-subtitle">
+                ${percentage}% of maximum score
+            </div>
+
+            <p>
+                ${perfectAnswers} out of
+                ${gameResults.length} full-point answers
+            </p>
+
+        </div>
+
+        <h3>Your Performance</h3>
+
+        ${categoryHTML}
+
+        <h3>Review Your Answers</h3>
+
+        <table class="summary-table">
+
+            <thead>
+                <tr>
+                    <th>Location</th>
+                    <th>Result</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                ${answersHTML}
+            </tbody>
+
+        </table>
+
+        <div class="practice-note">
+            ${weakest && weakest.percentage < 100
+                ? `<strong>Learning Tip</strong><br>
+                   Focus on ${weakest.label.toLowerCase()}
+                   to improve your next score.`
+                : `<strong>Fantastic performance!</strong><br>
+                   Keep exploring and challenge yourself again.`
+            }
+        </div>
+    `;
+
+    summaryElement.hidden = false;
+    summaryElement.querySelectorAll(".review-link")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const index = Number(
+                    button.dataset.reviewIndex
+                );
+
+                reviewLocation(index);
+            });
+        });
+}
+
+function reviewLocation(index) {
+
+    const result = gameResults[index];
+
+    if (!result || !gameFinished) {
+        return;
+    }
+
+    clearMap();
+
+    // Hide summary and show map
+    summaryElement.hidden = true;
+    svg.node().removeAttribute("hidden");
+
+    reviewControls.hidden = false;
+
+    nextButton.hidden = true;
+    restartButton.hidden = true;
+
+    questionElement.textContent =
+        `Explore ${result.name}`;
+
+    // Review a state
+    if (result.type === "state") {
+
+        svg.selectAll(".state")
+            .filter(d => d.id === result.id)
+            .style("fill", "#65b87a");
+
+        instructions.textContent =
+            `The highlighted region is ${result.name}.`;
+
+        resultElement.textContent =
+            result.correct
+                ? "You identified this state correctly!"
+                : `You selected ${result.guessed}.`;
+
+    } else {
+
+        // Review a city or landmark
+        const [x, y] = projection([
+            result.longitude,
+            result.latitude
+        ]);
+
+        drawMarker(x, y, "green");
+
+        svg.append("text")
+            .attr("class", "game-result")
+            .attr("x", x > 750 ? x - 12 : x + 12)
+            .attr("y", y - 10)
+            .attr("text-anchor", x > 750 ? "end" : "start")
+            .attr("font-size", "15px")
+            .attr("font-weight", "bold")
+            .attr("fill", "green")
+            .attr("pointer-events", "none")
+            .text(result.name);
+
+        instructions.textContent =
+            `${result.name}, ${result.location}`;
+
+        resultElement.textContent =
+            `Your original guess was ${result.distance} miles away.`;
+    }
+
+    svg.style("cursor", "default");
+}
+
+
+function returnToSummary() {
+
+    reviewControls.hidden = true;
+
+    finishGame();
+}
+
+
 // Final results
+
 function finishGame() {
 
     gameFinished = true;
 
     clearMap();
 
-    questionElement.textContent = "Game Complete!";
+    questionElement.textContent = "Game Summary";
 
-    progressElement.textContent = "10 of 10 completed";
+    progressElement.textContent =
+        `${gameResults.length} of ${TOTAL_QUESTIONS} completed`;
 
     instructions.textContent =
-        `You have completed the ${countryConfig[currentCountry].name} geography challenge.`;
+        `${countryConfig[currentCountry].name} Edition`;
 
-    resultElement.textContent =
-        `Final Score: ${totalScore} / 1000`;
+    resultElement.textContent = "";
+
+    // Hide the map
+    svg.node().setAttribute("hidden", "");
+
+    // Display the results
+    showGameSummary();
 
     nextButton.hidden = true;
     restartButton.hidden = false;
 }
+
 
 
 // Load map and city data
@@ -584,6 +895,12 @@ async function loadGame() {
 
 
 // Register event handlers once
+
+backToSummaryButton.addEventListener(
+    "click",
+    returnToSummary
+);
+
 svg.on("click", handleGuess);
 
 nextButton.addEventListener("click", nextQuestion);
