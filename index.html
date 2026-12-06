@@ -9,7 +9,7 @@
     <title>Location Explorer - Find the Place</title>
 
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=10">
 
     <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
     <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
@@ -30,6 +30,24 @@
             </select>
         </div>
     </header>
+
+
+<div class="mode-selector">
+    <button id="play-mode-button" class="active-mode">
+        🎮 Play Challenge
+    </button>
+
+    <button id="learn-mode-button">
+        📖 Learn & Explore
+    </button>
+</div>
+
+<div id="learn-controls" hidden>
+    <button data-category="state">States</button>
+    <button data-category="city">Cities</button>
+    <button data-category="landmark">Landmarks</button>
+</div>
+
 
     <main>
 
@@ -62,7 +80,7 @@
 
     </main>
 
-    <script src="game.js?v=9"></script>
+    <script src="game.js?v=10"></script>
 
 </body>
 </html>

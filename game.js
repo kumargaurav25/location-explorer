@@ -50,6 +50,8 @@ let totalScore = 0;
 let answered = false;
 let gameFinished = false;
 let gameResults = [];
+let currentMode = "play";
+let studyCategory = "state";
 
 // HTML elements
 const questionElement = document.getElementById("question");
@@ -65,6 +67,17 @@ const reviewControls =
 const backToSummaryButton =
     document.getElementById("back-to-summary");
 
+const playModeButton =
+    document.getElementById("play-mode-button");
+
+const learnModeButton =
+    document.getElementById("learn-mode-button");
+
+const learnControls =
+    document.getElementById("learn-controls");
+
+const gameStats =
+    document.querySelector(".game-stats");
 
 // Calculate distance in miles
 function calculateDistance(lat1, lon1, lat2, lon2) {
@@ -398,6 +411,11 @@ function handleGuess(event) {
 
     if (loading || answered || gameFinished) {
         return;
+    }
+
+    if (currentMode === "learn") {
+    handleStudyClick(event);
+    return;
     }
 
     const question = questions[currentQuestion];
@@ -802,6 +820,209 @@ function normalizeGeometry(feature) {
 }
 
 
+function clearStudyMap() {
+
+    svg.selectAll(".study-item").remove();
+
+    clearMap();
+}
+
+
+// Switch between Play and Learn
+function switchMode(mode) {
+
+    if (loading || currentMode === mode) {
+        return;
+    }
+
+    currentMode = mode;
+
+    playModeButton.classList.toggle(
+        "active-mode", mode === "play"
+    );
+
+    learnModeButton.classList.toggle(
+        "active-mode", mode === "learn"
+    );
+
+    clearStudyMap();
+
+    summaryElement.hidden = true;
+    reviewControls.hidden = true;
+
+    svg.node().removeAttribute("hidden");
+
+    if (mode === "learn") {
+
+        learnControls.hidden = false;
+        gameStats.hidden = true;
+
+        showStudyMap();
+
+    } else {
+
+        learnControls.hidden = true;
+        gameStats.hidden = false;
+
+        startGame();
+    }
+}
+
+
+// Display the selected learning category
+function showStudyMap() {
+
+    clearStudyMap();
+
+    nextButton.hidden = true;
+    restartButton.hidden = true;
+
+    resultElement.textContent = "";
+
+    svg.style("cursor", "pointer");
+
+    learnControls.querySelectorAll("button")
+        .forEach(button => {
+
+            button.classList.toggle(
+                "active-mode",
+                button.dataset.category === studyCategory
+            );
+        });
+
+    if (studyCategory === "state") {
+
+        showStudyStates();
+
+    } else {
+
+        showStudyLocations();
+    }
+}
+
+
+// Display labeled states
+function showStudyStates() {
+
+    questionElement.textContent = "Explore States";
+
+    instructions.textContent =
+        "Click any state to learn its name.";
+
+    svg.selectAll(".study-label")
+        .data(allStates.filter(state => state.eligible))
+        .join("text")
+        .attr("class", "study-item study-label")
+        .attr("x", state => path.centroid(state)[0])
+        .attr("y", state => path.centroid(state)[1])
+        .style("font-size", state => {
+            const area = path.area(state);
+
+            if (area < 500) return "7px";
+            if (area < 1800) return "9px";
+            return "12px";
+        })
+        .text(state => state.properties.name);
+}
+
+
+// Display cities or landmarks
+function showStudyLocations() {
+
+    const isCity = studyCategory === "city";
+
+    const locations = isCity
+        ? allCities.slice(0, 30)
+        : allLandmarks;
+
+    questionElement.textContent =
+        isCity ? "Explore Cities" : "Explore Landmarks";
+
+    instructions.textContent =
+        "Click any marker to discover the location.";
+
+    svg.selectAll(".study-marker")
+        .data(locations)
+        .join("circle")
+        .attr("class", "study-item study-marker")
+        .attr("cx", location =>
+            projection([
+                location.longitude,
+                location.latitude
+            ])[0]
+        )
+        .attr("cy", location =>
+            projection([
+                location.longitude,
+                location.latitude
+            ])[1]
+        )
+        .attr("r", 5)
+        .attr("fill", isCity ? "#2563a6" : "#d97706")
+        .append("title")
+        .text(location => location.name);
+}
+
+
+// Handle clicks in Learn Mode
+function handleStudyClick(event) {
+
+    if (loading) {
+        return;
+    }
+
+    if (studyCategory === "state") {
+
+        if (!event.target.classList.contains("state")) {
+            return;
+        }
+
+        const state = d3.select(event.target).datum();
+
+        svg.selectAll(".state")
+            .style("fill", null);
+
+        d3.select(event.target)
+            .style("fill", "#65b87a");
+
+        resultElement.textContent =
+            state.properties.name;
+
+    } else {
+
+        if (!event.target.classList.contains("study-marker")) {
+            return;
+        }
+
+        const location = d3.select(event.target).datum();
+
+        svg.selectAll(".study-selection").remove();
+
+        const [x, y] = projection([
+            location.longitude,
+            location.latitude
+        ]);
+
+        svg.append("text")
+            .attr("class", "study-item study-selection")
+            .attr("x", x > 750 ? x - 12 : x + 12)
+            .attr("y", y - 12)
+            .attr("text-anchor", x > 750 ? "end" : "start")
+            .attr("font-size", "16px")
+            .attr("font-weight", "bold")
+            .attr("fill", "#16324f")
+            .attr("pointer-events", "none")
+            .attr("paint-order", "stroke")
+            .attr("stroke", "white")
+            .attr("stroke-width", 3)
+            .text(location.name);
+
+        resultElement.textContent =
+            `${location.name}, ${location.state}`;
+    }
+}
+
+
 // Load selected country
 async function loadGame() {
 
@@ -894,7 +1115,25 @@ async function loadGame() {
         console.log("Cities:", allCities.length);
         console.log("Landmarks:", allLandmarks.length);
 
-        startGame();
+        summaryElement.hidden = true;
+        reviewControls.hidden = true;
+
+        svg.node().removeAttribute("hidden");
+
+        if (currentMode === "learn") {
+
+            gameStats.hidden = true;
+            learnControls.hidden = false;
+
+            showStudyMap();
+
+        } else {
+
+            gameStats.hidden = false;
+            learnControls.hidden = true;
+
+            startGame();
+        }
 
     } catch (error) {
 
@@ -926,6 +1165,31 @@ svg.on("click", handleGuess);
 nextButton.addEventListener("click", nextQuestion);
 
 restartButton.addEventListener("click", startGame);
+
+
+playModeButton.addEventListener("click", () => {
+    switchMode("play");
+});
+
+learnModeButton.addEventListener("click", () => {
+    switchMode("learn");
+});
+
+learnControls.querySelectorAll("button")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            if (loading || currentMode !== "learn") {
+                return;
+            }
+
+            studyCategory = button.dataset.category;
+
+            showStudyMap();
+        });
+    });
+
 
 countrySelector.addEventListener("change", () => {
 

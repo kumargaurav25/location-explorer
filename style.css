@@ -307,3 +307,59 @@ button.review-link:hover {
 #review-controls {
     margin: 10px auto;
 }
+
+
+/* Learn Mode */
+
+.mode-selector {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 8px auto;
+}
+
+.mode-selector button,
+#learn-controls button {
+    background: #e2e8f0;
+    color: #16324f;
+    padding: 8px 16px;
+    font-size: 14px;
+    margin: 2px;
+    min-height: 36px;
+    width: auto;
+}
+
+.mode-selector button.active-mode,
+#learn-controls button.active-mode {
+    background: #16324f;
+    color: white;
+}
+
+#learn-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 8px auto;
+}
+
+.study-label {
+    font-size: 12px;
+    font-weight: bold;
+    fill: #16324f;
+    text-anchor: middle;
+    pointer-events: none;
+    paint-order: stroke;
+    stroke: white;
+    stroke-width: 3px;
+}
+
+.study-marker {
+    cursor: pointer;
+    stroke: white;
+    stroke-width: 1.5px;
+}
+
+.study-marker:hover {
+    stroke: #16324f;
+    stroke-width: 2.5px;
+}
