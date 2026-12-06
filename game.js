@@ -86,16 +86,20 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
 
 
 // City scoring
+
 function calculateScore(distance) {
 
-    if (distance <= 25) return 100;
-    if (distance <= 50) return 80;
-    if (distance <= 100) return 60;
-    if (distance <= 200) return 40;
-    if (distance <= 500) return 20;
+    if (distance <= 75) return 100;
+    if (distance <= 100) return 90;
+    if (distance <= 150) return 80;
+    if (distance <= 200) return 70;
+    if (distance <= 300) return 50;
+    if (distance <= 500) return 30;
+    if (distance <= 750) return 10;
 
     return 0;
 }
+
 
 
 // Start a new game
@@ -150,6 +154,7 @@ function startGame() {
     svg.node().removeAttribute("hidden");
 
     showQuestion();
+    reviewControls.hidden = true;
 }
 
 
@@ -335,9 +340,23 @@ function handleCityGuess(event, question) {
         .attr("pointer-events", "none")
         .text(`${question.name}, ${question.state}`);
 
+    let feedback;
+
+    if (points === 100) {
+        feedback = "🎯 Excellent!";
+    } else if (points >= 80) {
+        feedback = "👏 Very close!";
+    } else if (points >= 50) {
+        feedback = "👍 Good attempt!";
+    } else if (points > 0) {
+        feedback = "🧭 Keep exploring!";
+    } else {
+        feedback = "🌍 A new place to learn!";
+    }
+
     resultElement.textContent =
-        `You were ${Math.round(distance)} miles away! ` +
-        `Points earned: ${points}/100`;
+        `${feedback} ${Math.round(distance)} miles away. ` +
+        `+${points} points`;
 
     instructions.textContent =
         "Red: Your guess | Green: Actual location";
@@ -787,6 +806,7 @@ function normalizeGeometry(feature) {
 async function loadGame() {
 
     loading = true;
+    reviewControls.hidden = true;
     countrySelector.disabled = true;
 
     gameFinished = true;
