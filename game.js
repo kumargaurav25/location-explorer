@@ -40,6 +40,67 @@ const indiaUnionTerritories = [
 const summaryElement =
     document.getElementById("game-summary");
 
+
+const levelConfig = {
+
+    1: {
+        name: "Beginner",
+        states: 6,
+        cities: 3,
+        landmarks: 1,
+        fullScoreRadius: 100
+    },
+
+    2: {
+        name: "Explorer",
+        states: 5,
+        cities: 3,
+        landmarks: 2,
+        fullScoreRadius: 75
+    },
+
+    3: {
+        name: "Adventurer",
+        states: 4,
+        cities: 4,
+        landmarks: 2,
+        fullScoreRadius: 75
+    },
+
+    4: {
+        name: "Expert",
+        states: 3,
+        cities: 4,
+        landmarks: 3,
+        fullScoreRadius: 60
+    },
+
+    5: {
+        name: "Master",
+        states: 2,
+        cities: 4,
+        landmarks: 4,
+        fullScoreRadius: 50
+    }
+};
+
+const PASSING_SCORE = 500;
+const MAX_LEVEL = 5;
+
+let currentLevel = 1;
+
+const levelPanel =
+    document.getElementById("level-panel");
+
+const levelSelector =
+    document.getElementById("level-selector");
+
+const levelProgress =
+    document.getElementById("level-progress");
+
+const levelDescription =
+    document.getElementById("level-description");
+
 // Game state
 let allCities = [];
 let allStates = [];
@@ -118,6 +179,8 @@ function calculateScore(distance) {
 // Start a new game
 
 function startGame() {
+
+    levelPanel.open = false;
 
     // Select 3 random states
     const stateQuestions = d3.shuffle(
@@ -730,6 +793,8 @@ function finishGame() {
 
     gameFinished = true;
 
+    levelPanel.open = true;
+
     clearMap();
 
     questionElement.textContent = "Game Summary";
@@ -836,6 +901,7 @@ function switchMode(mode) {
     }
 
     currentMode = mode;
+    levelPanel.hidden = mode === "learn";
 
     playModeButton.classList.toggle(
         "active-mode", mode === "play"
@@ -1023,10 +1089,169 @@ function handleStudyClick(event) {
 }
 
 
+const PROGRESS_KEY = "locationExplorerProgress";
+
+function getProgress() {
+
+    try {
+
+        return JSON.parse(
+            localStorage.getItem(PROGRESS_KEY)
+        ) || {};
+
+    } catch (error) {
+
+        console.warn("Unable to read progress", error);
+
+        return {};
+    }
+}
+
+
+function getCountryProgress(country = currentCountry) {
+
+    const progress = getProgress();
+
+    return progress[country] || {
+        unlockedLevel: 1,
+        completedLevels: [],
+        bestScores: {}
+    };
+}
+
+
+function saveLevelResult(country, level, score) {
+
+    const progress = getProgress();
+
+    const countryProgress =
+        getCountryProgress(country);
+
+    const previousBest =
+        countryProgress.bestScores[level] || 0;
+
+    countryProgress.bestScores[level] =
+        Math.max(previousBest, score);
+
+    if (score >= PASSING_SCORE) {
+
+        if (!countryProgress.completedLevels.includes(level)) {
+
+            countryProgress.completedLevels.push(level);
+
+            countryProgress.completedLevels.sort(
+                (a, b) => a - b
+            );
+        }
+
+        countryProgress.unlockedLevel = Math.min(
+            MAX_LEVEL,
+            Math.max(
+                countryProgress.unlockedLevel,
+                level + 1
+            )
+        );
+    }
+
+    progress[country] = countryProgress;
+
+    try {
+
+        localStorage.setItem(
+            PROGRESS_KEY,
+            JSON.stringify(progress)
+        );
+
+    } catch (error) {
+
+        console.warn("Unable to save progress", error);
+    }
+
+    return countryProgress;
+}
+
+
+function renderLevelSelector() {
+
+    const progress = getCountryProgress();
+
+    levelSelector.innerHTML = "";
+
+    levelProgress.textContent =
+        `${progress.completedLevels.length}/${MAX_LEVEL} completed`;
+
+    for (let level = 1; level <= MAX_LEVEL; level++) {
+
+        const button = document.createElement("button");
+
+        const completed =
+            progress.completedLevels.includes(level);
+
+        const unlocked =
+            level <= progress.unlockedLevel;
+
+        const selected =
+            level === currentLevel;
+
+        button.className = "level-button";
+
+        button.classList.toggle("completed", completed);
+        button.classList.toggle("selected", selected);
+
+        button.disabled = !unlocked;
+
+        let status;
+
+        if (completed) {
+            status = `${progress.bestScores[level]}/1000`;
+        } else if (unlocked) {
+            status = "Ready";
+        } else {
+            status = "🔒 Locked";
+        }
+
+        button.innerHTML = `
+            Level ${level}
+            <span>${status}</span>
+        `;
+
+        button.addEventListener("click", () => {
+
+            if (loading || currentMode !== "play") {
+                return;
+            }
+
+            if (currentLevel === level) {
+                return;
+            }
+
+            currentLevel = level;
+
+            renderLevelSelector();
+
+            startGame();
+        });
+
+        levelSelector.appendChild(button);
+    }
+
+    levelDescription.textContent =
+        `Level ${currentLevel} — ` +
+        `${levelConfig[currentLevel].name} | ` +
+        `Passing score: ${PASSING_SCORE}/1000`;
+}
+
 // Load selected country
 async function loadGame() {
 
     loading = true;
+    countrySelector.value = currentCountry;
+    currentLevel =
+    getCountryProgress(currentCountry).unlockedLevel;
+
+    renderLevelSelector();
+
+    levelPanel.hidden = currentMode === "learn";
     reviewControls.hidden = true;
     countrySelector.disabled = true;
 
@@ -1200,5 +1425,7 @@ countrySelector.addEventListener("change", () => {
 
 
 // Initial game
+currentCountry = countrySelector.value;
+
 loadGame();
 

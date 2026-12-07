@@ -9,7 +9,7 @@
     <title>Location Explorer - Find the Place</title>
 
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=12">
 
     <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
     <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
@@ -48,6 +48,18 @@
     <button data-category="landmark">Landmarks</button>
 </div>
 
+<details id="level-panel">
+    <summary>Your Journey — View Levels</summary>
+    <div class="level-header">
+        <strong>Your Journey</strong>
+        <span id="level-progress"></span>
+    </div>
+
+    <div id="level-selector"></div>
+    <p id="level-description"></p>
+</details>
+
+
 
     <main>
 
@@ -60,13 +72,6 @@
 
         <p id="instructions"></p>
 
-        <svg id="map" viewBox="0 0 960 600"></svg>
-        <div id="review-controls" hidden>
-            <button id="back-to-summary">
-                Back to Summary
-            </button>
-        </div>
-
         <p id="coordinates"></p>
         <section id="game-summary" hidden></section>
 
@@ -74,13 +79,27 @@
             Next Question
         </button>
 
+        <div class="answer-controls">
+            <!-- Move existing coordinates element here -->
+            <!-- Move existing next-button element here -->
+        </div>
+
+        <svg id="map" viewBox="0 0 960 600"></svg>
+        <div id="review-controls" hidden>
+            <button id="back-to-summary">
+                Back to Summary
+            </button>
+        </div>
+
+
+
         <button id="restart-button" hidden>
             Play Again
         </button>
 
     </main>
 
-    <script src="game.js?v=10"></script>
+    <script src="game.js?v=12"></script>
 
 </body>
 </html>
