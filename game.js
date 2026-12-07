@@ -140,6 +140,10 @@ const learnControls =
 const gameStats =
     document.querySelector(".game-stats");
 
+const nextLevelButton =
+    document.getElementById("next-level-button");
+    
+
 // Calculate distance in miles
 function calculateDistance(lat1, lon1, lat2, lon2) {
 
@@ -179,14 +183,17 @@ function calculateScore(distance) {
 // Start a new game
 
 function startGame() {
-
+    const config = levelConfig[currentLevel];  
     levelPanel.open = false;
+
+    nextLevelButton.hidden = true;
+    restartButton.textContent = "Play Again";
 
     // Select 3 random states
     const stateQuestions = d3.shuffle(
         allStates.filter(state => state.eligible)
     )
-        .slice(0, 3)
+        .slice(0, config.states)
         .map(state => ({
             type: "state",
             name: state.properties.name,
@@ -195,15 +202,16 @@ function startGame() {
 
     // Select 4 familiar cities
     const cityQuestions = d3.shuffle(allCities.slice(0, 30))
-        .slice(0, 4)
+        .slice(0, config.cities)
         .map(city => ({
             ...city,
             type: "city"
         }));
 
+
     // Select 3 random landmarks
     const landmarkQuestions = d3.shuffle([...allLandmarks])
-        .slice(0, 3)
+        .slice(0, config.landmarks)
         .map(landmark => ({
             ...landmark,
             type: "landmark"
@@ -568,6 +576,29 @@ function showGameSummary() {
         title = "Keep Exploring!";
     }
 
+    const passed = totalScore >= PASSING_SCORE;
+
+    let levelMessage;
+
+    if (passed && currentLevel === MAX_LEVEL) {
+
+        levelMessage =
+            "🏆 Congratulations! You completed all five levels!";
+
+    } else if (passed) {
+
+        levelMessage =
+            `🎉 Level ${currentLevel} completed! ` +
+            `Level ${currentLevel + 1} is unlocked.`;
+
+    } else {
+
+        levelMessage =
+            `You need ${PASSING_SCORE - totalScore} ` +
+            `more points to pass this level. ` +
+            `Practice and try again!`;
+    }
+
     // Escape values before inserting into HTML
     const escapeHTML = value =>
         String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -662,6 +693,15 @@ function showGameSummary() {
 
         </div>
 
+        <div class="level-result ${passed ? "level-passed" : "level-retry"}">
+            <strong>
+                Level ${currentLevel} —
+                ${levelConfig[currentLevel].name}
+            </strong>
+
+            <p>${levelMessage}</p>
+        </div>
+
         <h3>Your Performance</h3>
 
         ${categoryHTML}
@@ -713,6 +753,8 @@ function showGameSummary() {
 function reviewLocation(index) {
 
     const result = gameResults[index];
+
+    nextLevelButton.hidden = true;
 
     if (!result || !gameFinished) {
         return;
@@ -792,6 +834,13 @@ function returnToSummary() {
 function finishGame() {
 
     gameFinished = true;
+    saveLevelResult(
+        currentCountry,
+        currentLevel,
+        totalScore
+    );
+
+    renderLevelSelector();
 
     levelPanel.open = true;
 
@@ -815,6 +864,16 @@ function finishGame() {
 
     nextButton.hidden = true;
     restartButton.hidden = false;
+    
+    const passed = totalScore >= PASSING_SCORE;
+
+    nextLevelButton.hidden =
+        !passed || currentLevel >= MAX_LEVEL;
+
+    restartButton.textContent = passed
+        ? "Play Again"
+        : "Retry Level";
+
 }
 
 
@@ -939,6 +998,8 @@ function switchMode(mode) {
 function showStudyMap() {
 
     clearStudyMap();
+
+    nextLevelButton.hidden = true;
 
     nextButton.hidden = true;
     restartButton.hidden = true;
@@ -1243,7 +1304,8 @@ function renderLevelSelector() {
 
 // Load selected country
 async function loadGame() {
-
+    
+    nextLevelButton.hidden = true;
     loading = true;
     countrySelector.value = currentCountry;
     currentLevel =
@@ -1415,6 +1477,27 @@ learnControls.querySelectorAll("button")
         });
     });
 
+nextLevelButton.addEventListener("click", () => {
+
+    if (loading || !gameFinished ||
+        currentMode !== "play") {
+        return;
+    }
+
+    const progress = getCountryProgress();
+
+    if (
+        currentLevel < MAX_LEVEL &&
+        totalScore >= PASSING_SCORE &&
+        currentLevel + 1 <= progress.unlockedLevel
+    ) {
+        currentLevel++;
+
+        renderLevelSelector();
+
+        startGame();
+    }
+});
 
 countrySelector.addEventListener("change", () => {
 
