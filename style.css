@@ -565,3 +565,77 @@ header p {
 #next-level-button:hover {
     background: #14532d;
 }
+/* MapDiscoverer Branding */
+
+header .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+header .brand-logo {
+    display: block;
+    width: 36px !important;
+    height: 36px !important;
+    max-width: 36px;
+    max-height: 36px;
+    flex-shrink: 0;
+    object-fit: contain;
+    margin: 0;
+}
+
+header .brand h1 {
+    font-size: 26px;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+header .brand-tagline {
+    font-size: 12px;
+    color: #cbdbe8;
+    margin: 2px 0 6px;
+}
+
+/* Compact gameplay spacing */
+
+.answer-controls {
+    min-height: 65px;
+    margin: 2px auto;
+    padding: 0;
+}
+
+#coordinates {
+    margin: 4px 0;
+}
+
+#next-button {
+    margin: 4px auto;
+}
+
+#question {
+    margin: 10px 0 4px;
+    font-size: 26px;
+}
+
+#instructions {
+    margin: 4px 0;
+}
+
+header {
+    padding: 6px 12px;
+}
+
+header p {
+    margin: 3px 0;
+}
+
+/* Fit map within available viewport */
+
+#map {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: var(--available-map-height, 50vh);
+    margin: 0 auto;
+}

@@ -293,6 +293,7 @@ if (question.type === "state") {
     nextButton.hidden = true;
 
     svg.style("cursor", "crosshair");
+    requestAnimationFrame(fitMapToScreen);
 }
 
 
@@ -474,6 +475,7 @@ function completeAnswer(points) {
     nextButton.hidden = false;
 
     svg.style("cursor", "default");
+    requestAnimationFrame(fitMapToScreen);
 }
 
 
@@ -818,6 +820,7 @@ function reviewLocation(index) {
     }
 
     svg.style("cursor", "default");
+    requestAnimationFrame(fitMapToScreen);
 }
 
 
@@ -1025,6 +1028,7 @@ function showStudyMap() {
 
         showStudyLocations();
     }
+    requestAnimationFrame(fitMapToScreen);
 }
 
 
@@ -1302,6 +1306,26 @@ function renderLevelSelector() {
         `Passing score: ${PASSING_SCORE}/1000`;
 }
 
+function fitMapToScreen() {
+
+    const map = document.getElementById("map");
+
+    if (!map || map.hasAttribute("hidden")) {
+        return;
+    }
+
+    const mapTop =
+        map.getBoundingClientRect().top + window.scrollY;
+
+    const availableHeight =
+        window.innerHeight - mapTop - 20;
+
+    map.style.setProperty(
+        "--available-map-height",
+        `${Math.max(240, availableHeight)}px`
+    );
+}
+
 // Load selected country
 async function loadGame() {
     
@@ -1505,7 +1529,9 @@ countrySelector.addEventListener("change", () => {
 
     loadGame();
 });
+window.addEventListener("resize", fitMapToScreen);
 
+window.addEventListener("load", fitMapToScreen);
 
 // Initial game
 currentCountry = countrySelector.value;
